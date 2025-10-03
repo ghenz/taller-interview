@@ -17,5 +17,11 @@
   "bugs": {
     "url": "https://github.com/paulocampez/taller-to-do-app/issues"
   },
-  "homepage": "https://github.com/paulocampez/taller-to-do-app#readme"
+  "homepage": "https://github.com/paulocampez/taller-to-do-app#readme",
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3"
+  }
 }

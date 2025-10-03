@@ -39,6 +39,33 @@ app.get('/tasks/:id', (req: Request, res: Response) => {
   res.json(task);
 })
 
+app.patch('tasks/:id', (req: Request, res: Response) => {
+  const { id } = req.params;
+  const { status } = req.body;
+
+  const taskIndex = tasks.findIndex(task => task.id === id);
+  if (taskIndex === -1) {
+    return res.status(404).json({message: 'Task not found'});
+  }
+
+  tasks[taskIndex].status = status;
+  tasks[taskIndex].updatedAt = new Date();
+
+  res.json(tasks[taskIndex]);
+})
+
+app.delete('/tasks/:id', (req: Request, res: Response) => {
+  const { id } = req.params;
+
+  const taskIndex = tasks.findIndex(task => task.id === id);
+  if (taskIndex === -1) {
+    return res.status(404).json({message: 'Task not found'});
+  }
+
+  tasks.splice(taskIndex, 1);
+  res.status(204).send();
+})
+
 
 app.listen(PORT, () => { 
   console.log(`Server is running on port: ${PORT}`);
